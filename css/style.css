@@ -1,0 +1,604 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --fundo: #17151C;
+    --rosa: #F06BA8;
+    --rosa-escuro: #D83F87;
+    --card: #211D27;
+    --texto: #F2EAF0;
+    --texto-secundario: #B8A9C9;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* Fonte dos títulos */
+
+h1, h2, h3 {
+    color: var(--texto);
+}
+
+/* Texto padrão */
+
+p {
+    color: var(--texto-secundario);
+}
+
+/* Links */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   2. CONTAINER DA PÁGINA
+========================================= */
+
+.container-pagina {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* =========================================
+   3. MENU
+========================================= */
+
+header {
+    background-color: #1D1922;
+    border-bottom: 1px solid rgba(240, 107, 168, 0.15);
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--texto);
+    transition: 0.3s;
+}
+
+.logo:hover {
+    color: var(--rosa);
+    transform: scale(1.05);
+}
+
+/* Links do menu */
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: var(--texto-secundario);
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--rosa);
+}
+
+/* Botão Baixar PDF */
+
+.botao-pdf {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+
+    background: linear-gradient(120deg, var(--rosa-escuro), var(--rosa));
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-pdf:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(240, 107, 168, 0.3);
+}
+
+
+/* =========================================
+   4. APRESENTAÇÃO (HERO)
+========================================= */
+
+.hero {
+    min-height: 500px;
+    padding: 100px 10%;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(240, 107, 168, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #17151C,
+            #211A27
+        );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    animation: aparecer 1s ease forwards;
+}
+
+/* Foto de perfil */
+
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.foto-perfil img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 3px solid var(--rosa);
+    box-shadow: 0 0 20px rgba(240, 107, 168, 0.2);
+
+    transition: 0.3s;
+}
+
+.foto-perfil img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* Texto pequeno da apresentação */
+
+.hero > p:first-of-type {
+    color: var(--rosa);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Título principal */
+
+.hero h1 {
+    font-size: 60px;
+    margin: 15px 0;
+    letter-spacing: -2px;
+}
+
+/* Texto da apresentação */
+
+.hero > p:nth-of-type(2) {
+    max-width: 550px;
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+/* Botão da apresentação */
+
+.hero > a {
+    width: fit-content;
+    padding: 12px 24px;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        120deg,
+        var(--rosa-escuro),
+        var(--rosa)
+    );
+
+    color: white;
+    transition: 0.3s;
+}
+
+.hero > a:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(240, 107, 168, 0.25);
+}
+
+
+/* =========================================
+   5. SEÇÕES
+========================================= */
+
+section:not(.hero) {
+    max-width: 1100px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+/* Títulos das seções */
+
+section h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+/* Sobre mim */
+
+#sobre p {
+    max-width: 800px;
+    margin-bottom: 15px;
+}
+
+/* Texto em colunas */
+
+.texto-sobre {
+    column-count: 2;
+    column-gap: 40px;
+}
+
+
+/* =========================================
+   6. PROJETOS
+========================================= */
+
+#projetos article {
+    background-color: var(--card);
+    border: 1px solid rgba(240, 107, 168, 0.15);
+    border-radius: 12px;
+
+    padding: 30px;
+    margin: 20px 0;
+
+    transition: 0.3s;
+}
+
+/* Efeito nos cards */
+
+#projetos article:hover {
+    transform: translateY(-5px);
+    border-color: var(--rosa);
+}
+
+/* Título dos projetos */
+
+#projetos h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+/* Texto dos projetos */
+
+#projetos article p {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   7. HABILIDADES
+========================================= */
+
+#habilidades p {
+    display: inline-block;
+    background-color: var(--card);
+    border: 1px solid rgba(240, 107, 168, 0.2);
+    border-radius: 8px;
+
+    padding: 10px 18px;
+    margin: 5px;
+
+    color: var(--texto);
+    transition: 0.3s;
+}
+
+/* Efeito nas habilidades */
+
+#habilidades p:hover {
+    background-color: var(--rosa-escuro);
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   8. INTERESSES
+========================================= */
+
+/* Texto inicial dos interesses */
+
+#interesses > p {
+    max-width: 800px;
+    margin-bottom: 15px;
+}
+
+/* Cards dos hobbies */
+
+.card-interesse {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    background-color: var(--card);
+    border: 1px solid rgba(240, 107, 168, 0.15);
+    border-radius: 12px;
+
+    padding: 25px;
+    margin: 25px 0;
+
+    transition: 0.3s;
+}
+
+/* Efeito nos cards */
+
+.card-interesse:hover {
+    transform: translateY(-5px);
+    border-color: var(--rosa);
+}
+
+/* Imagens dos hobbies */
+
+.card-interesse img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 180px;
+    object-fit: cover;
+
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* Efeito nas imagens */
+
+.card-interesse img:hover {
+    transform: scale(1.03);
+}
+
+/* Texto dos cards */
+
+.texto-interesse {
+    flex: 1;
+    min-width: 0;
+}
+
+.texto-interesse h3 {
+    color: var(--rosa);
+    margin-bottom: 10px;
+}
+
+.texto-interesse p {
+    max-width: 600px;
+}
+
+
+/* =========================================
+   9. CONTATO
+========================================= */
+
+#contato {
+    text-align: center;
+}
+
+/* Texto do contato */
+
+#contato p {
+    max-width: 650px;
+    margin: 0 auto 20px;
+}
+
+/* Borda com gradiente */
+
+#contato {
+    border: 3px solid;
+    border-image: linear-gradient(
+        120deg,
+        var(--rosa-escuro),
+        var(--rosa)
+    ) 1;
+}
+
+/* Botão GitHub */
+.botao-github {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+
+    background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa));
+    color: white;
+
+    border-radius: 10px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.botao-github:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(240, 107, 168, 0.3);
+}
+
+
+/* =========================================
+   10. RODAPÉ
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #211A27,
+        #301E2B,
+        #211A27
+    );
+
+    border-top: 1px solid rgba(240, 107, 168, 0.2);
+}
+
+footer p {
+    color: var(--texto-secundario);
+}
+
+
+/* =========================================
+   11. ANIMAÇÃO DA APRESENTAÇÃO
+========================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   12. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 700px) {
+
+    /* Menu */
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Apresentação */
+
+    .hero {
+        padding: 80px 25px;
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    /* Seções */
+
+    section:not(.hero) {
+        padding: 60px 25px;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    /* Sobre mim */
+
+    .texto-sobre {
+        column-count: 1;
+    }
+
+    /* Hobbies */
+
+    .card-interesse {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-interesse img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+    }
+}
+
+
+/* =========================================
+   13. IMPRESSÃO
+========================================= */
+
+@media print {
+
+    /* Configuração da folha */
+
+    @page {
+        margin: 2cm;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+        padding: 0;
+    }
+
+    /* Esconde menu e efeitos desnecessários */
+
+    header,
+    .hero > a {
+        display: none;
+    }
+
+    /* Remove fundos escuros */
+
+    .hero,
+    #projetos article,
+    .card-interesse,
+    #habilidades p,
+    footer {
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+
+    /* Texto para impressão */
+
+    h1, h2, h3, p {
+        color: black;
+    }
+
+    /* Remove animações */
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    /* Evita cortar cards entre páginas */
+
+    #projetos article,
+    .card-interesse {
+        break-inside: avoid;
+        border: 1px solid #999;
+    }
+}
